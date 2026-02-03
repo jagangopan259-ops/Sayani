@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Sayani ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      animation: pop 1.2s ease;
+      max-width: 330px;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 { font-size: 2.4em; }
+    p { font-size: 1.15em; min-height: 50px; }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      font-size: 1em;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    #yes {
+      background: #fff;
+      color: #ff4d6d;
+      left: 15%;
+    }
+
+    #no {
+      background: rgba(255,255,255,0.3);
+      color: #fff;
+      right: 15%;
+      transition: transform 0.2s;
+    }
+
+    .roast {
+      font-size: 0.9em;
+      margin-top: 15px;
+      opacity: 0.85;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 20px;
+      animation: fall linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes fall {
+      from { transform: translateY(-10vh); }
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Sayani ❤️</h1>
+    <p id="text"></p>
+
+    <div class="buttons" id="buttons" style="display:none;">
+      <button id="yes" onclick="yesClicked()">Yes 💖</button>
+      <button id="no" onmouseover="moveNo()">No 🙃</button>
+    </div>
+
+    <div class="roast" id="roast"></div>
+  </div>
+
+<script>
+  const messages = [
+    "Hey Sayani...",
+    "I made this just for you 😊",
+    "Because you make my days brighter ✨",
+    "So here’s something important...",
+    "Will you be my Valentine? ❤️"
+  ];
+
+  const roasts = [
+    "👀 Nice try, Sayani",
+    "😂 That 'No' looks suspicious",
+    "😌 The button doesn’t believe you",
+    "🤭 You know the answer already",
+    "💘 Destiny says YES"
+  ];
+
+  let index = 0, char = 0, roastIndex = 0;
+  const speed = 50;
+  const textEl = document.getElementById("text");
+  const roastEl = document.getElementById("roast");
+
+  function typeEffect() {
+    if (char < messages[index].length) {
+      textEl.innerHTML += messages[index].charAt(char);
+      char++;
+      setTimeout(typeEffect, speed);
+    } else if (index === messages.length - 1) {
+      document.getElementById("buttons").style.display = "block";
+    }
+  }
+
+  document.body.addEventListener("click", () => {
+    if (index < messages.length - 1) {
+      index++;
+      char = 0;
+      textEl.innerHTML = "";
+      typeEffect();
+    }
+  });
+
+  typeEffect();
+
+  function moveNo() {
+    const no = document.getElementById("no");
+    const x = Math.random() * 220 - 110;
+    const y = Math.random() * 120 - 60;
+    no.style.transform = `translate(${x}px, ${y}px)`;
+
+    roastEl.innerText = roasts[roastIndex % roasts.length];
+    roastIndex++;
+  }
+
+  function yesClicked() {
+    document.querySelector(".card").innerHTML =
+      "<h1>Yayyy 💕</h1><p>I knew it 😄<br>You just made my day ❤️</p>";
+  }
+
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }, 300);
+</script>
+
+</body>
+</html>
